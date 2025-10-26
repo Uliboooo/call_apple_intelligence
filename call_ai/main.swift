@@ -6,6 +6,19 @@
 //
 
 import Foundation
+import FoundationModels
 
-print("Hello, World!")
+let args = CommandLine.arguments
+let prompt = if args.count > 1 {
+    args[1]
+} else {
+    "I didn't do anything today"
+}
 
+let session = LanguageModelSession()
+do {
+    let resp = try await session.respond(to: prompt)
+    print(resp.content)
+} catch {
+    print("error: \(error)")
+}
